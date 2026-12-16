@@ -1,32 +1,62 @@
-defult = [
-        {"name": "Чипсы", "price": 150, "count": 10},
-        {"name": "Сухарики", "price": 60, "count": 15},
-        {"name": "Кола", "price": 130, "count": 12},
-        {"name": "Лимонад", "price": 110, "count": 10}
-    ]
+products = [
+    {"name": "Чипсы Lay's (Хрумки)", "price": 150, "count": 10},
+    {"name": "Сухарики Кириешки (Хрумки)", "price": 60, "count": 15},
+    {"name": "Добрый Кола (Газява)", "price": 130, "count": 12},
+    {"name": "Лимонад Байкал (Газява)", "price": 110, "count": 10}
+]
 
-print("лента")
-paket  = input("Пакет: 1 - Маленький (10р), 2 - Большой (20р) 3 - не нужно: ")
+print("добро пожаловать")
+bag_choice = input("Выберите пакет 1 - маленький 10р 2 - большой 20р 3 - не надо\n")
 
-if paket == "1":
+if bag_choice == "2":
+    bag = "большой пакет"
+    total = 20
+else:
+    bag = "маленький пакет"
+    total = 10
 
-if paket == "2":
-
-if paket == "3":
-
-
+cart = []
 
 while True:
 
+    print("Корзина:", cart)
+    print("итого:", total, "руб")
 
-    human = input("кто вы 1-покупатель 2-админ")
-    if human == "1":
-        action = input("1-Взять  2-Убрать  3-Касса  0-Выход: ")
 
-        if action == "0":
-            break
-        elif action == "1":
+    action = input("1 - Взять товар   2 - Убрать товар   3 - На кассу   0 - Выход: ")
 
-        elif v == "2":
+    if action == "0":
+        print("Вы ушли из магазина.")
+        break
 
-        elif v == "3":
+    elif action == "1":
+        print("\nПолки магазина:")
+        for i in range(len(products)):
+            print(i + 1, "-", products[i]["name"], products[i]["price"], "руб. (осталось:", products[i]["count"], ")")
+
+        index = int(input("Введите номер товара: ")) - 1
+        if 0 <= index < len(products) and products[index]["count"] > 0:
+
+            total = total + products[index]["price"]
+            products[index]["count"] = products[index]["count"] - 1
+            print("Добавлено:", products[index]["name"])
+        else:
+            print("Такого товара нет или он закончился.")
+
+    elif action == "2":
+        if len(cart) == 0:
+            print("Корзина пуста.")
+        else:
+            index = int(input("какой по счету товар убрать из корзины? ")) - 1
+            if 0 <= index < len(cart):
+
+
+
+    elif action == "3":
+        customer_name = input("Введите ваше имя: ")
+
+        print("Покупатель:", customer_name)
+        print("Пакет:", bag)
+        print("Товары:", cart)
+        print("итого", total, "руб")
+        break
